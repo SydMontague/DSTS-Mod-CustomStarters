@@ -1,0 +1,91 @@
+settings:
+  - id: VaccineStarter
+    name: Vaccine Starter
+    description: The starter Digimon of vaccine type
+    type: enum
+    default: Gomamon (343)
+    choices:
+      - Agumon (50)
+      - Bearmon (234)
+      - Biyomon (307)
+      - Coronamon (136)
+      - Falcomon (705)
+      - Gomamon (343)
+      - Hyokomon (573)
+      - Kudamon (53)
+      - Lucemon (390)
+      - Monodramon (458)
+      - Penmon (622)
+      - Ryudamon (190)
+      - Salamon (361)
+      - Solarmon (728)
+      - Tapirmon (231)
+      - Tentomon (303)
+      - Terriermon (701) 
+      - ToyAgumon (708)
+      - Zubamon (697)
+
+  - id: DataStarter
+    name: Data Starter
+    description: The starter Digimon of data type
+    type: enum
+    default: Patamon (96)
+    choices:
+      - Crabmon (103)
+      - Dorumon (112)
+      - Dracomon (208)
+      - Elecmon (564)
+      - Floramon (611)
+      - Gabumon (151)
+      - Gaomon (55)
+      - Gotsumon (595)
+      - Huckmon (687)
+      - Kamemon (52)
+      - Kokuwamon (609)
+      - Kotemon (219)
+      - Lalamon (56)
+      - Lopmon (750)
+      - Lunamon (2)
+      - Muchomon (623)
+      - Palmon (348)
+      - Patamon (96)
+      - Renamon (391)
+      - Shoutmon (682)
+
+  - id: VirusStarter
+    name: Virus Starter
+    description: The starter Digimon of virus/free/unknown type
+    type: enum
+    default: DemiDevimon (97)
+    choices:
+      - Armadillomon (707)
+      - Betamon (389)
+      - Chuumon (20)
+      - DemiDevimon (97)
+      - Dracmon (208)
+      - FunBeemon (42)
+      - Gazimon (569)
+      - Gizamon (594)
+      - Goblimon (111)
+      - Guilmon (90)
+      - Hagurumon (9)
+      - Hawkmon (706)
+      - Impmon (81)
+      - Keramon (626)
+      - Mushroomon (607)
+      - Otamamon (582) 
+      - Shamamon (577)
+      - SnowGoblimon (578)
+      - Syakomon (709)
+      - Veemon (114)
+      - Wormmon (392)
+
+actions:
+  - using: RemixToolkit.Interfaces.IFileSystem
+    run: WriteFile
+    with: 
+      - '{ModDir}/dsts-loader/patch/lua/custom_starters.lua'
+      - |
+        starterIdData = tonumber(string.match("{DataStarter}", "%((%d+)%)"))
+        starterIdVirus = tonumber(string.match("{VirusStarter}", "%((%d+)%)"))
+        starterIdVaccine = tonumber(string.match("{VaccineStarter}", "%((%d+)%)"))
